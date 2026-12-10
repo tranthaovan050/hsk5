@@ -675,6 +675,7 @@ function ctrlHtml(q,pick){
   return `<div class="opts${zh?' zh':''}">${q.o.map((o,k)=>
       `<button type="button" class="opt" onclick="${pick}(${k})"><span class="ok-k">${'ABCD'[k]}</span><span class="ot">${esc(o)}</span></button>`).join('')}</div>`;
 }
+function updScore(){const b=$('.qscore'); if(b) b.innerHTML=`<b class="okc">✓ ${E.right}</b><b class="badc">✗ ${E.wrong}</b>`}
 function bodyHtml(q){
   return `<div class="qbody">${q.ask}${q.hint?`<div class="qhint">${esc(q.hint)}</div>`:''}</div>`;
 }
@@ -735,7 +736,7 @@ function say(ok){
   fb.className='fb '+(ok?'ok':'bad'); fb.hidden=false;
   fb.innerHTML=`<div class="fbt">${ok?'✓ Chính xác':'✗ Chưa đúng — đáp án: <b>'+esc(q.a)+'</b>'}</div>${info}${q.rev?`<div class="fbr">${esc(q.rev)}</div>`:''}
     ${ok&&!q.type?'':`<button class="btn primary sm fbn" onclick="clearTimeout(E.tm);E.queue?nextRetry():nextExamQ()">Câu tiếp →</button>`}`;
-  const sk=$('#skip'); if(sk) sk.hidden=true;
+  const sk=$('#skip'); if(sk) sk.hidden=true; updScore();
 }
 function tokPush(i){
   if(E.answered)return;
@@ -765,7 +766,7 @@ function checkOrder(){
   const fb=$('#fb'); fb.className='fb '+(ok?'ok':'bad'); fb.hidden=false;
   fb.innerHTML=`<div class="fbt">${ok?'✓ Chính xác':'✗ Chưa đúng'}</div><div class="fbs">${q.a}</div>
     <div class="fbr">${esc(q.hint||'')}</div><button class="btn primary sm fbn" onclick="E.queue?nextRetry():nextExamQ()">Câu tiếp →</button>`;
-  $('#go').hidden=true; const sk=$('#skip'); if(sk) sk.hidden=true;
+  $('#go').hidden=true; const sk=$('#skip'); if(sk) sk.hidden=true; updScore();
 }
 function answerSkip(){if(!E.answered)grade(false,'(bỏ qua)');nextExamQ()}
 function nextExamQ(){ if(E.queue)return nextRetry(); if(E.i<E.total-1){E.i++;if(E.seq&&E.i===E.nw&&E.ng)flash('Xong phần từ mới → sang ngữ pháp');renderExamQ()} else finishExam() }
